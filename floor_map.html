@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Hospital Floor Map - Aura Healthcare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .floor-map-wrap {
+            position: relative;
+            width: 100%;
+            height: 520px;
+            background: #050811;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid #1e293b;
+        }
+        .room-tooltip {
+            position: absolute;
+            background: rgba(15,23,42,0.97);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: var(--radius-md);
+            padding: 14px 18px;
+            color: white;
+            font-size: 13px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+            z-index: 100;
+            min-width: 200px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .room-tooltip.visible { opacity: 1; }
+        .floor-selector {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .floor-btn {
+            padding: 8px 20px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+        .floor-btn.active {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 14px rgba(2,132,199,0.35);
+        }
+        .pulse-dot {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: mapPulse 2s infinite;
+        }
+        @keyframes mapPulse {
+            0%,100% { box-shadow: 0 0 0 0 rgba(244,63,94,0.7); }
+            50% { box-shadow: 0 0 0 8px rgba(244,63,94,0); }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="brand-icon"><i class="fas fa-heart-pulse"></i></div>
+            <div><div class="brand-title">AURA HEALTH</div><div class="brand-subtitle">Enterprise Medical</div></div>
+        </div>
+        <nav class="sidebar-menu">
+            <div class="menu-category">Main Overview</div>
+            <a href="index.html" class="nav-item"><i class="fas fa-chart-pie"></i><span>Dashboard</span></a>
+            <a href="vitals.html" class="nav-item"><i class="fas fa-heart-pulse" style="color:var(--accent-rose)"></i><span>Live ICU Vitals</span></a>
+            <div class="menu-category">AI & Smart Tools</div>
+            <a href="ai_triage.html" class="nav-item"><i class="fas fa-robot" style="color:var(--primary)"></i><span>AI Symptom Triage</span></a>
+            <a href="blood_bank.html" class="nav-item"><i class="fas fa-droplet" style="color:var(--accent-rose)"></i><span>Blood Bank Matcher</span></a>
+            <a href="floor_map.html" class="nav-item active"><i class="fas fa-map-location-dot" style="color:var(--accent-teal)"></i><span>Hospital Floor Map</span></a>
+            <div class="menu-category">Emergency Services</div>
+            <a href="ambulance_tracking.html" class="nav-item"><i class="fas fa-truck-medical" style="color:var(--accent-rose)"></i><span>Ambulance GPS Dispatch</span></a>
+            <a href="ambulance.html" class="nav-item"><i class="fas fa-list-check"></i><span>Fleet Roster</span></a>
+            <div class="menu-category">Clinical Management</div>
+            <a href="patients.html" class="nav-item"><i class="fas fa-user-injured"></i><span>Patients Record</span></a>
+            <a href="doctors.html" class="nav-item"><i class="fas fa-user-md"></i><span>Doctors Directory</span></a>
+            <a href="appointments.html" class="nav-item"><i class="fas fa-calendar-check"></i><span>Appointments</span></a>
+            <a href="departments.html" class="nav-item"><i class="fas fa-hospital-user"></i><span>Departments & Beds</span></a>
+            <a href="lab_reports.html" class="nav-item"><i class="fas fa-microscope" style="color:var(--accent-purple)"></i><span>Lab Reports</span></a>
+            <a href="ot_schedule.html" class="nav-item"><i class="fas fa-scalpel" style="color:var(--accent-amber)"></i><span>Operation Theater (OT)</span></a>
+            <a href="prescription.html" class="nav-item"><i class="fas fa-prescription" style="color:var(--accent-emerald)"></i><span>E-Prescription Pad</span></a>
+            <a href="staff_roster.html" class="nav-item"><i class="fas fa-id-badge" style="color:var(--accent-teal)"></i><span>Staff Duty Roster</span></a>
+            <div class="menu-category">Operations</div>
+            <a href="pharmacy.html" class="nav-item"><i class="fas fa-pills"></i><span>Pharmacy Stock</span></a>
+            <a href="billing.html" class="nav-item"><i class="fas fa-file-invoice-dollar"></i><span>Billing & Invoices</span></a>
+            <div class="menu-category">Account</div>
+            <a href="login.html" class="nav-item"><i class="fas fa-right-from-bracket" style="color:var(--accent-amber)"></i><span>Logout</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-profile-card">
+                <img src="assets/images/doctor_female.jpg" alt="Admin" class="user-avatar">
+                <div class="user-info"><div class="user-name">Dr. Priya Sharma</div><div class="user-role">Medical Director</div></div>
+                <i class="fas fa-shield-halved" style="color:var(--accent-emerald)"></i>
+            </div>
+        </div>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="top-header">
+            <div class="search-bar"><i class="fas fa-search"></i><input type="text" placeholder="Search rooms, departments..."></div>
+            <div class="header-actions">
+                <button class="icon-btn" id="themeToggleBtn"><i class="fas fa-moon"></i></button>
+                <button class="btn-primary" onclick="showToast('Emergency Alert: Clear path to ICU Wing A!', 'info')"><i class="fas fa-siren"></i> Emergency Alert</button>
+            </div>
+        </header>
+
+        <main class="content-body">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title"><i class="fas fa-map-location-dot" style="color:var(--accent-teal)"></i> Interactive Hospital Floor Map</h1>
+                    <p class="page-subtitle">Hover over any department to view live bed occupancy, assigned staff, and real-time status</p>
+                </div>
+                <div style="display:flex;gap:10px;align-items:center;">
+                    <span class="status-pill available" style="font-size:12px;"><i class="fas fa-circle" style="font-size:8px"></i> Available</span>
+                    <span class="status-pill pending" style="font-size:12px;"><i class="fas fa-circle" style="font-size:8px"></i> Near Full</span>
+                    <span class="status-pill critical" style="font-size:12px;"><i class="fas fa-circle" style="font-size:8px"></i> Critical</span>
+                </div>
+            </div>
+
+            <!-- Floor Selector -->
+            <div class="floor-selector">
+                <button class="floor-btn active" onclick="switchFloor(0,this)"><i class="fas fa-layer-group"></i> Ground Floor (OPD & Emergency)</button>
+                <button class="floor-btn" onclick="switchFloor(1,this)"><i class="fas fa-stairs"></i> 1st Floor (Wards & Surgery)</button>
+                <button class="floor-btn" onclick="switchFloor(2,this)"><i class="fas fa-stairs"></i> 2nd Floor (ICU & Admin)</button>
+            </div>
+
+            <!-- KPI Strip -->
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;">
+                <div class="card" style="padding:16px;display:flex;align-items:center;gap:14px;">
+                    <div style="width:42px;height:42px;border-radius:var(--radius-md);background:#e0f2fe;color:#0284c7;display:flex;align-items:center;justify-content:center;font-size:18px;"><i class="fas fa-bed"></i></div>
+                    <div><div style="font-family:'Outfit';font-size:24px;font-weight:800;">312</div><div style="font-size:12px;color:var(--text-muted)">Total Hospital Beds</div></div>
+                </div>
+                <div class="card" style="padding:16px;display:flex;align-items:center;gap:14px;">
+                    <div style="width:42px;height:42px;border-radius:var(--radius-md);background:#d1fae5;color:#10b981;display:flex;align-items:center;justify-content:center;font-size:18px;"><i class="fas fa-check-circle"></i></div>
+                    <div><div style="font-family:'Outfit';font-size:24px;font-weight:800;">94</div><div style="font-size:12px;color:var(--text-muted)">Beds Currently Available</div></div>
+                </div>
+                <div class="card" style="padding:16px;display:flex;align-items:center;gap:14px;">
+                    <div style="width:42px;height:42px;border-radius:var(--radius-md);background:#fef3c7;color:#f59e0b;display:flex;align-items:center;justify-content:center;font-size:18px;"><i class="fas fa-hospital-user"></i></div>
+                    <div><div style="font-family:'Outfit';font-size:24px;font-weight:800;">218</div><div style="font-size:12px;color:var(--text-muted)">Beds Occupied (70%)</div></div>
+                </div>
+                <div class="card" style="padding:16px;display:flex;align-items:center;gap:14px;">
+                    <div style="width:42px;height:42px;border-radius:var(--radius-md);background:#ffe4e6;color:#f43f5e;display:flex;align-items:center;justify-content:center;font-size:18px;"><i class="fas fa-triangle-exclamation"></i></div>
+                    <div><div style="font-family:'Outfit';font-size:24px;font-weight:800;">3</div><div style="font-size:12px;color:var(--text-muted)">Wings at Critical Capacity</div></div>
+                </div>
+            </div>
+
+            <!-- Interactive Floor Map Canvas -->
+            <div class="card" style="padding:0;overflow:hidden;">
+                <div style="padding:16px 24px;border-bottom:1px solid var(--border-color);background:var(--bg-card);display:flex;justify-content:space-between;align-items:center;">
+                    <strong id="floorLabel" style="font-size:15px;"><i class="fas fa-layer-group" style="color:var(--primary)"></i> Ground Floor — Emergency, OPD, Radiology, Pharmacy</strong>
+                    <span style="font-size:12px;color:var(--text-muted);">Click any room to view live data</span>
+                </div>
+                <div class="floor-map-wrap">
+                    <canvas id="floorMapCanvas" style="width:100%;height:100%;cursor:pointer;"></canvas>
+                    <div class="room-tooltip" id="roomTooltip"></div>
+                </div>
+            </div>
+        </main>
+
+        <footer style="padding:20px 32px;border-top:1px solid var(--border-color);color:var(--text-muted);font-size:13px;display:flex;justify-content:space-between;align-items:center;background:var(--bg-card);">
+            <div>&copy; 2026 <strong>Aura Healthcare Systems</strong>. All Rights Reserved.</div>
+            <span class="status-pill available"><i class="fas fa-server"></i> System Online</span>
+        </footer>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+// Floor Data
+const floors = [
+    {
+        label: 'Ground Floor — Emergency, OPD, Radiology, Pharmacy',
+        rooms: [
+            { id: 'ER',   x: 40,  y: 40,  w: 200, h: 130, label: 'Emergency & Trauma', icon: '🚨', color: '#f43f5e', beds: 20, occ: 18, staff: 'Dr. S. Nambiar + 6 Nurses', status: 'critical' },
+            { id: 'OPD',  x: 260, y: 40,  w: 180, h: 130, label: 'OPD Consultation', icon: '🏥', color: '#0284c7', beds: 30, occ: 22, staff: '8 Doctors On Duty', status: 'medium' },
+            { id: 'RAD',  x: 460, y: 40,  w: 160, h: 130, label: 'Radiology & MRI', icon: '🧲', color: '#8b5cf6', beds: 5, occ: 3, staff: 'Dr. Arun + 2 Technicians', status: 'low' },
+            { id: 'LAB',  x: 640, y: 40,  w: 160, h: 130, label: 'Pathology Lab', icon: '🔬', color: '#6366f1', beds: 0, occ: 0, staff: '4 Lab Technicians Active', status: 'low' },
+            { id: 'RX',   x: 40,  y: 210, w: 160, h: 110, label: 'Pharmacy Dispensary', icon: '💊', color: '#14b8a6', beds: 0, occ: 0, staff: '3 Pharmacists On Duty', status: 'low' },
+            { id: 'REG',  x: 220, y: 210, w: 140, h: 110, label: 'Patient Registration', icon: '📋', color: '#f59e0b', beds: 0, occ: 0, staff: '4 Front-Desk Staff', status: 'medium' },
+            { id: 'AMB',  x: 380, y: 210, w: 150, h: 110, label: 'Ambulance Bay', icon: '🚑', color: '#ef4444', beds: 0, occ: 0, staff: '6 Ambulance Fleet Active', status: 'critical' },
+            { id: 'WAIT', x: 550, y: 210, w: 250, h: 110, label: 'Patient Waiting Lounge', icon: '🛋', color: '#10b981', beds: 80, occ: 45, staff: 'Reception Wing A', status: 'low' },
+        ]
+    },
+    {
+        label: '1st Floor — Cardiology, Neurology, Orthopedics, General Surgery OT',
+        rooms: [
+            { id: 'CARD', x: 40,  y: 40,  w: 200, h: 140, label: 'Cardiology Ward', icon: '❤️', color: '#f43f5e', beds: 40, occ: 32, staff: 'Dr. Rajesh Kumar + Team', status: 'medium' },
+            { id: 'NEUR', x: 260, y: 40,  w: 180, h: 140, label: 'Neurology Unit', icon: '🧠', color: '#8b5cf6', beds: 25, occ: 22, staff: 'Dr. Ananya Roy + Team', status: 'critical' },
+            { id: 'ORTH', x: 460, y: 40,  w: 175, h: 140, label: 'Orthopedics Wing', icon: '🦴', color: '#f59e0b', beds: 35, occ: 25, staff: 'Dr. Vikram Seth + Team', status: 'medium' },
+            { id: 'OT1',  x: 40,  y: 220, w: 200, h: 120, label: 'Operation Theater #1', icon: '🔪', color: '#0284c7', beds: 2, occ: 1, staff: 'Surgical Team A - Active', status: 'critical' },
+            { id: 'OT2',  x: 260, y: 220, w: 175, h: 120, label: 'Operation Theater #2', icon: '🔪', color: '#14b8a6', beds: 2, occ: 0, staff: 'Surgical Team B - Standby', status: 'low' },
+            { id: 'PEDS', x: 455, y: 220, w: 180, h: 120, label: 'Pediatrics Unit', icon: '👶', color: '#10b981', beds: 30, occ: 14, staff: 'Dr. Priya Sharma + 5 Nurses', status: 'low' },
+        ]
+    },
+    {
+        label: '2nd Floor — ICU, CCU, NICU, Medical Admin & Director Offices',
+        rooms: [
+            { id: 'ICU',  x: 40,  y: 40,  w: 230, h: 150, label: 'Intensive Care Unit', icon: '🫀', color: '#f43f5e', beds: 20, occ: 18, staff: 'Night Duty Team (ICU)', status: 'critical' },
+            { id: 'CCU',  x: 290, y: 40,  w: 180, h: 150, label: 'Cardiac Care Unit', icon: '💓', color: '#ef4444', beds: 12, occ: 10, staff: 'Dr. Raj Nair + 4 Nurses', status: 'critical' },
+            { id: 'NICU', x: 490, y: 40,  w: 150, h: 150, label: 'Neonatal ICU', icon: '🍼', color: '#6366f1', beds: 10, occ: 6, staff: 'Neonatal Specialist On Call', status: 'medium' },
+            { id: 'ADM',  x: 40,  y: 230, w: 300, h: 110, label: 'Medical Administration', icon: '🏛', color: '#0284c7', beds: 0, occ: 0, staff: 'Admin & HR Department', status: 'low' },
+            { id: 'DIR',  x: 360, y: 230, w: 280, h: 110, label: "Director's Suite & Board Room", icon: '🎯', color: '#14b8a6', beds: 0, occ: 0, staff: 'Dr. Priya Sharma (Director)', status: 'low' },
+        ]
+    }
+];
+
+let currentFloor = 0;
+let canvas, ctx, dpr, cw, ch;
+
+document.addEventListener('DOMContentLoaded', () => {
+    canvas = document.getElementById('floorMapCanvas');
+    if (!canvas) return;
+    ctx = canvas.getContext('2d');
+    dpr = window.devicePixelRatio || 1;
+    resizeCanvas();
+    drawFloor(currentFloor);
+
+    canvas.addEventListener('mousemove', handleHover);
+    canvas.addEventListener('click', handleClick);
+});
+
+function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    ctx.scale(dpr, dpr);
+    cw = rect.width;
+    ch = rect.height;
+}
+
+function switchFloor(idx, btn) {
+    currentFloor = idx;
+    document.querySelectorAll('.floor-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('floorLabel').innerHTML = `<i class="fas fa-layer-group" style="color:var(--primary)"></i> ${floors[idx].label}`;
+    resizeCanvas();
+    drawFloor(idx);
+    AudioSynth && AudioSynth.playBeep(620, 0.05);
+}
+
+function drawFloor(floorIdx) {
+    const rooms = floors[floorIdx].rooms;
+    ctx.clearRect(0, 0, cw, ch);
+
+    // Background grid
+    ctx.fillStyle = '#050811';
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.strokeStyle = '#0f1f38';
+    ctx.lineWidth = 1;
+    for (let x = 0; x < cw; x += 30) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,ch); ctx.stroke(); }
+    for (let y = 0; y < ch; y += 30) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(cw,y); ctx.stroke(); }
+
+    // Corridors
+    ctx.fillStyle = 'rgba(56,189,248,0.05)';
+    ctx.fillRect(30, 180, cw - 60, 20);
+    ctx.fillRect(cw/2 - 10, 20, 20, ch - 40);
+
+    rooms.forEach(room => drawRoom(room));
+}
+
+function drawRoom(room) {
+    const { x, y, w, h, label, color, beds, occ, status, icon } = room;
+    const fillAlpha = status === 'critical' ? 0.22 : status === 'medium' ? 0.14 : 0.09;
+
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, 10);
+    ctx.fillStyle = hexToRgba(color, fillAlpha);
+    ctx.fill();
+    ctx.strokeStyle = hexToRgba(color, 0.7);
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    if (status === 'critical') {
+        ctx.strokeStyle = hexToRgba(color, 0.4);
+        ctx.lineWidth = 6;
+        ctx.shadowBlur = 18;
+        ctx.shadowColor = color;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+        ctx.lineWidth = 1.5;
+    }
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `bold 14px "Plus Jakarta Sans", sans-serif`;
+    ctx.fillText(icon, x + 12, y + 26);
+
+    ctx.font = `600 13px "Plus Jakarta Sans", sans-serif`;
+    ctx.fillStyle = '#e2e8f0';
+    const words = label.split(' ');
+    let line = '';
+    let ly = y + 48;
+    words.forEach(word => {
+        const test = line + word + ' ';
+        if (ctx.measureText(test).width > w - 20 && line !== '') {
+            ctx.fillText(line.trim(), x + 10, ly);
+            line = word + ' ';
+            ly += 18;
+        } else { line = test; }
+    });
+    ctx.fillText(line.trim(), x + 10, ly);
+
+    if (beds > 0) {
+        const pct = Math.round((occ / beds) * 100);
+        const barW = w - 20;
+        const barY = y + h - 28;
+        ctx.fillStyle = 'rgba(255,255,255,0.1)';
+        ctx.beginPath(); ctx.roundRect(x + 10, barY, barW, 8, 4); ctx.fill();
+
+        const barColor = pct >= 85 ? '#f43f5e' : pct >= 60 ? '#f59e0b' : '#10b981';
+        ctx.fillStyle = barColor;
+        ctx.beginPath(); ctx.roundRect(x + 10, barY, barW * (pct/100), 8, 4); ctx.fill();
+
+        ctx.font = '11px "Plus Jakarta Sans", sans-serif';
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillText(`${occ}/${beds} beds · ${pct}%`, x + 10, barY - 4);
+    }
+}
+
+function handleHover(e) {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    const tooltip = document.getElementById('roomTooltip');
+    const rooms = floors[currentFloor].rooms;
+
+    let found = null;
+    rooms.forEach(room => {
+        if (mx >= room.x && mx <= room.x + room.w && my >= room.y && my <= room.y + room.h) {
+            found = room;
+        }
+    });
+
+    if (found) {
+        const pct = found.beds > 0 ? Math.round((found.occ / found.beds) * 100) : null;
+        const statusColor = found.status === 'critical' ? '#f43f5e' : found.status === 'medium' ? '#f59e0b' : '#10b981';
+        tooltip.innerHTML = `
+            <div style="font-weight:700;font-size:15px;margin-bottom:6px;">${found.icon} ${found.label}</div>
+            <div style="color:#94a3b8;margin-bottom:8px;font-size:12px;">${found.staff}</div>
+            ${found.beds > 0 ? `
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+                <span>Beds Occupied</span>
+                <strong style="color:${statusColor}">${found.occ} / ${found.beds} (${pct}%)</strong>
+            </div>` : ''}
+            <div style="font-size:11px;padding:4px 10px;background:${statusColor}22;color:${statusColor};border-radius:20px;display:inline-block;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-top:4px;">
+                ${found.status === 'critical' ? '⚠ Critical Capacity' : found.status === 'medium' ? '↑ Near Full' : '✓ Available'}
+            </div>`;
+        tooltip.style.left = (mx + 20) + 'px';
+        tooltip.style.top = Math.max(0, my - 80) + 'px';
+        tooltip.classList.add('visible');
+        canvas.style.cursor = 'pointer';
+    } else {
+        tooltip.classList.remove('visible');
+        canvas.style.cursor = 'crosshair';
+    }
+}
+
+function handleClick(e) {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    const rooms = floors[currentFloor].rooms;
+    rooms.forEach(room => {
+        if (mx >= room.x && mx <= room.x + room.w && my >= room.y && my <= room.y + room.h) {
+            AudioSynth && AudioSynth.playBeep(720, 0.06);
+            showToast(`${room.icon} ${room.label}: ${room.staff}`, 'info');
+        }
+    });
+}
+
+function hexToRgba(hex, alpha) {
+    const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+    return `rgba(${r},${g},${b},${alpha})`;
+}
+</script>
+</body>
+</html>

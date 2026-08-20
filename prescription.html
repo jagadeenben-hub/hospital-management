@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital E-Prescription Pad - Aura Healthcare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .rx-preview {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #0f172a;
+            box-shadow: 0 0 0 1px rgba(0,0,0,0.06), 0 20px 40px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        [data-theme="dark"] .rx-preview {
+            background: #1e293b;
+            border-color: #334155;
+            color: #f8fafc;
+        }
+        .rx-preview::before {
+            content: 'AURA HEALTHCARE';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 48px;
+            font-weight: 900;
+            color: rgba(2,132,199,0.04);
+            white-space: nowrap;
+            pointer-events: none;
+            letter-spacing: 8px;
+        }
+        .rx-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 2px solid #0284c7;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+        }
+        .rx-symbol {
+            font-size: 52px;
+            font-weight: 900;
+            color: #0284c7;
+            font-family: 'Outfit', serif;
+            line-height: 1;
+        }
+        .medicine-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--bg-app);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            margin-bottom: 10px;
+            transition: var(--transition-fast);
+        }
+        .medicine-row:hover { border-color: var(--primary); }
+        .medicine-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="brand-icon"><i class="fas fa-heart-pulse"></i></div>
+            <div><div class="brand-title">AURA HEALTH</div><div class="brand-subtitle">Enterprise Medical</div></div>
+        </div>
+        <nav class="sidebar-menu">
+            <div class="menu-category">Main Overview</div>
+            <a href="index.html" class="nav-item"><i class="fas fa-chart-pie"></i><span>Dashboard</span></a>
+            <a href="vitals.html" class="nav-item"><i class="fas fa-heart-pulse" style="color:var(--accent-rose)"></i><span>Live ICU Vitals</span></a>
+            <div class="menu-category">AI & Smart Tools</div>
+            <a href="ai_triage.html" class="nav-item"><i class="fas fa-robot" style="color:var(--primary)"></i><span>AI Symptom Triage</span></a>
+            <a href="blood_bank.html" class="nav-item"><i class="fas fa-droplet" style="color:var(--accent-rose)"></i><span>Blood Bank Matcher</span></a>
+            <a href="floor_map.html" class="nav-item"><i class="fas fa-map-location-dot" style="color:var(--accent-teal)"></i><span>Hospital Floor Map</span></a>
+            <div class="menu-category">Emergency Services</div>
+            <a href="ambulance_tracking.html" class="nav-item"><i class="fas fa-truck-medical" style="color:var(--accent-rose)"></i><span>Ambulance GPS Dispatch</span></a>
+            <div class="menu-category">Clinical Management</div>
+            <a href="patients.html" class="nav-item"><i class="fas fa-user-injured"></i><span>Patients Record</span></a>
+            <a href="doctors.html" class="nav-item"><i class="fas fa-user-md"></i><span>Doctors Directory</span></a>
+            <a href="appointments.html" class="nav-item"><i class="fas fa-calendar-check"></i><span>Appointments</span></a>
+            <a href="departments.html" class="nav-item"><i class="fas fa-hospital-user"></i><span>Departments & Beds</span></a>
+            <a href="lab_reports.html" class="nav-item"><i class="fas fa-microscope" style="color:var(--accent-purple)"></i><span>Lab Reports</span></a>
+            <a href="ot_schedule.html" class="nav-item"><i class="fas fa-scalpel" style="color:var(--accent-amber)"></i><span>Operation Theater (OT)</span></a>
+            <a href="prescription.html" class="nav-item active"><i class="fas fa-prescription" style="color:var(--accent-emerald)"></i><span>E-Prescription Pad</span></a>
+            <a href="staff_roster.html" class="nav-item"><i class="fas fa-id-badge" style="color:var(--accent-teal)"></i><span>Staff Duty Roster</span></a>
+            <div class="menu-category">Operations</div>
+            <a href="pharmacy.html" class="nav-item"><i class="fas fa-pills"></i><span>Pharmacy Stock</span></a>
+            <a href="billing.html" class="nav-item"><i class="fas fa-file-invoice-dollar"></i><span>Billing & Invoices</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-profile-card">
+                <img src="assets/images/doctor_male.jpg" alt="Doctor" class="user-avatar">
+                <div class="user-info"><div class="user-name">Dr. Rajesh Kumar</div><div class="user-role">Senior Cardiologist</div></div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="top-header">
+            <div class="search-bar"><i class="fas fa-search"></i><input type="text" placeholder="Search medicines..."></div>
+            <div class="header-actions">
+                <button class="icon-btn" id="themeToggleBtn"><i class="fas fa-moon"></i></button>
+                <button class="btn-primary" style="background:var(--accent-emerald);" onclick="printPrescription()"><i class="fas fa-print"></i> Print / PDF</button>
+            </div>
+        </header>
+
+        <main class="content-body">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title"><i class="fas fa-prescription" style="color:var(--accent-emerald)"></i> Digital E-Prescription Writer</h1>
+                    <p class="page-subtitle">Issue official digital prescriptions with live preview & one-click print/WhatsApp share</p>
+                </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;">
+
+                <!-- Prescription Input Panel -->
+                <div style="display:flex;flex-direction:column;gap:20px;">
+                    <div class="card">
+                        <h3 class="card-title"><i class="fas fa-user" style="color:var(--primary)"></i> Patient & Doctor Details</h3>
+                        <p class="card-subtitle">Auto-filled from current session</p>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;">
+                            <div class="form-group"><label>Patient Name</label><input type="text" class="form-control" id="rxPatient" value="Suresh Kumar" oninput="updatePreview()"></div>
+                            <div class="form-group"><label>Patient ID</label><input type="text" class="form-control" id="rxPatientId" value="#PAT-9821" oninput="updatePreview()"></div>
+                            <div class="form-group"><label>Age / Gender</label><input type="text" class="form-control" id="rxAge" value="45 Years / Male" oninput="updatePreview()"></div>
+                            <div class="form-group"><label>Diagnosis</label><input type="text" class="form-control" id="rxDiagnosis" value="Acute Coronary Syndrome" oninput="updatePreview()"></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+                            <h3 class="card-title"><i class="fas fa-pills" style="color:var(--accent-amber)"></i> Medicine Prescription List</h3>
+                            <button class="btn-secondary" style="padding:6px 14px;font-size:12px;" onclick="addMedicineRow()"><i class="fas fa-plus"></i> Add Medicine</button>
+                        </div>
+                        <div id="medicineList">
+                            <div class="medicine-row" id="med1">
+                                <div class="medicine-num">1</div>
+                                <input type="text" class="form-control" placeholder="Medicine name" value="Tab. Aspirin 75mg" style="flex:2;" oninput="updatePreview()">
+                                <input type="text" class="form-control" placeholder="Dosage" value="1-0-1" style="flex:1;" oninput="updatePreview()">
+                                <input type="text" class="form-control" placeholder="Duration" value="30 Days" style="flex:1;" oninput="updatePreview()">
+                                <button onclick="removeMed(this)" style="background:none;border:none;color:var(--accent-rose);cursor:pointer;font-size:16px;padding:0 4px;"><i class="fas fa-xmark"></i></button>
+                            </div>
+                            <div class="medicine-row" id="med2">
+                                <div class="medicine-num">2</div>
+                                <input type="text" class="form-control" placeholder="Medicine name" value="Cap. Clopidogrel 75mg" style="flex:2;" oninput="updatePreview()">
+                                <input type="text" class="form-control" placeholder="Dosage" value="0-0-1" style="flex:1;" oninput="updatePreview()">
+                                <input type="text" class="form-control" placeholder="Duration" value="60 Days" style="flex:1;" oninput="updatePreview()">
+                                <button onclick="removeMed(this)" style="background:none;border:none;color:var(--accent-rose);cursor:pointer;font-size:16px;padding:0 4px;"><i class="fas fa-xmark"></i></button>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-top:14px;">
+                            <label>Doctor's Clinical Notes / Instructions</label>
+                            <textarea class="form-control" id="rxNotes" rows="3" oninput="updatePreview()">Avoid strenuous physical activity. Follow up in 2 weeks. Report immediately if chest pain recurs. Low-sodium, low-fat diet strictly advised.</textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Prescription Preview -->
+                <div>
+                    <div class="rx-preview" id="rxPreviewBox">
+                        <div class="rx-header">
+                            <div>
+                                <div class="rx-symbol">℞</div>
+                                <div style="font-size:11px;color:#64748b;margin-top:4px;text-transform:uppercase;letter-spacing:1px;">Electronic Prescription</div>
+                            </div>
+                            <div style="text-align:right;">
+                                <div style="font-weight:800;font-size:16px;color:#0284c7;">AURA MEDICAL CENTER</div>
+                                <div style="font-size:11px;color:#64748b;">Anna Salai, Chennai — 600002</div>
+                                <div style="font-size:11px;color:#64748b;">24/7 Emergency: +91 044-9900-1234</div>
+                            </div>
+                        </div>
+
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;font-size:13px;">
+                            <div><span style="color:#64748b;">Patient:</span> <strong id="previewPatient">Suresh Kumar</strong></div>
+                            <div><span style="color:#64748b;">ID:</span> <strong id="previewId">#PAT-9821</strong></div>
+                            <div><span style="color:#64748b;">Age/Gender:</span> <strong id="previewAge">45 Years / Male</strong></div>
+                            <div><span style="color:#64748b;">Date:</span> <strong id="previewDate"></strong></div>
+                        </div>
+
+                        <div style="background:#f0f9ff;border-left:4px solid #0284c7;border-radius:0 8px 8px 0;padding:10px 14px;margin-bottom:16px;font-size:13px;">
+                            <span style="color:#64748b;font-weight:600;text-transform:uppercase;font-size:11px;">DIAGNOSIS:</span>
+                            <div style="font-weight:700;color:#0f172a;margin-top:2px;" id="previewDiagnosis">Acute Coronary Syndrome</div>
+                        </div>
+
+                        <div style="font-size:22px;font-weight:900;color:#0284c7;margin-bottom:10px;font-family:'Outfit'">℞ Medicines Prescribed</div>
+                        <div id="previewMedList" style="font-size:13px;line-height:2;">
+                            <div>1. <strong>Tab. Aspirin 75mg</strong> — 1-0-1 after food — <em>30 Days</em></div>
+                            <div>2. <strong>Cap. Clopidogrel 75mg</strong> — 0-0-1 after food — <em>60 Days</em></div>
+                        </div>
+
+                        <div style="margin-top:16px;padding:12px;background:#f8fafc;border-radius:8px;font-size:12px;color:#475569;border:1px dashed #cbd5e1;">
+                            <strong>📝 Clinical Notes:</strong><br>
+                            <span id="previewNotes">Avoid strenuous physical activity. Follow up in 2 weeks. Report immediately if chest pain recurs.</span>
+                        </div>
+
+                        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:24px;border-top:1px solid #e2e8f0;padding-top:16px;">
+                            <div style="font-size:11px;color:#94a3b8;">
+                                <div>📋 Digital Prescription ID: <strong>RX-2026-00412</strong></div>
+                                <div>🔒 Digitally Signed & Verified</div>
+                            </div>
+                            <div style="text-align:right;">
+                                <div style="font-size:13px;font-weight:700;">Dr. Rajesh Kumar, MD</div>
+                                <div style="font-size:11px;color:#64748b;">Senior Cardiologist</div>
+                                <div style="font-size:11px;color:#0284c7;">MCI Reg. No: TN-80912</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display:flex;gap:12px;margin-top:16px;">
+                        <button class="btn-primary" style="flex:1;justify-content:center;" onclick="printPrescription()"><i class="fas fa-print"></i> Print Prescription</button>
+                        <button class="btn-primary" style="flex:1;justify-content:center;background:var(--accent-emerald);" onclick="showToast('Prescription sent to Patient WhatsApp!', 'success')"><i class="fab fa-whatsapp"></i> Send via WhatsApp</button>
+                        <button class="btn-secondary" style="flex:1;text-align:center;" onclick="showToast('Prescription saved to Patient EHR!', 'success')"><i class="fas fa-floppy-disk"></i> Save to EHR</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+let medCount = 2;
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('previewDate').textContent = new Date().toLocaleDateString('en-IN', {day:'2-digit',month:'short',year:'numeric'});
+    updatePreview();
+});
+
+function updatePreview() {
+    const p = v => document.getElementById(v);
+    p('previewPatient').textContent = p('rxPatient').value;
+    p('previewId').textContent = p('rxPatientId').value;
+    p('previewAge').textContent = p('rxAge').value;
+    p('previewDiagnosis').textContent = p('rxDiagnosis').value;
+    p('previewNotes').textContent = p('rxNotes').value;
+
+    const rows = document.querySelectorAll('#medicineList .medicine-row');
+    let html = '';
+    rows.forEach((row, i) => {
+        const inputs = row.querySelectorAll('input');
+        if (inputs[0] && inputs[0].value) {
+            html += `<div>${i+1}. <strong>${inputs[0].value}</strong>${inputs[1]?.value ? ` — ${inputs[1].value} after food` : ''}${inputs[2]?.value ? ` — <em>${inputs[2].value}</em>` : ''}</div>`;
+        }
+    });
+    p('previewMedList').innerHTML = html || '<div style="color:#94a3b8;font-style:italic;">No medicines added yet</div>';
+}
+
+function addMedicineRow() {
+    medCount++;
+    const div = document.createElement('div');
+    div.className = 'medicine-row';
+    div.innerHTML = `
+        <div class="medicine-num">${medCount}</div>
+        <input type="text" class="form-control" placeholder="Medicine name" style="flex:2;" oninput="updatePreview()">
+        <input type="text" class="form-control" placeholder="Dosage" style="flex:1;" oninput="updatePreview()">
+        <input type="text" class="form-control" placeholder="Duration" style="flex:1;" oninput="updatePreview()">
+        <button onclick="removeMed(this)" style="background:none;border:none;color:var(--accent-rose);cursor:pointer;font-size:16px;padding:0 4px;"><i class="fas fa-xmark"></i></button>`;
+    document.getElementById('medicineList').appendChild(div);
+    AudioSynth && AudioSynth.playBeep(660, 0.04);
+}
+
+function removeMed(btn) {
+    btn.closest('.medicine-row').remove();
+    updatePreview();
+}
+
+function printPrescription() {
+    showToast('Generating PDF Prescription...', 'info');
+    setTimeout(() => window.print(), 500);
+}
+</script>
+</body>
+</html>

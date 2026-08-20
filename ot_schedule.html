@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operation Theater Scheduler - Aura Healthcare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .ot-timeline {
+            display: grid;
+            grid-template-columns: 100px repeat(10, 1fr);
+            gap: 4px;
+        }
+        .ot-slot {
+            background: var(--bg-app);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            min-height: 68px;
+        }
+        .ot-slot.occupied {
+            background: linear-gradient(135deg, rgba(2,132,199,0.15), rgba(13,148,136,0.1));
+            border-color: rgba(2,132,199,0.4);
+        }
+        .ot-slot.emergency {
+            background: linear-gradient(135deg, rgba(244,63,94,0.18), rgba(244,63,94,0.08));
+            border-color: rgba(244,63,94,0.5);
+            animation: urgentPulse 2s infinite;
+        }
+        .ot-slot.free {
+            background: rgba(16,185,129,0.05);
+            border-color: rgba(16,185,129,0.25);
+        }
+        @keyframes urgentPulse {
+            0%,100% { border-color: rgba(244,63,94,0.5); }
+            50% { border-color: rgba(244,63,94,1); box-shadow: 0 0 12px rgba(244,63,94,0.4); }
+        }
+        .ot-slot:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); }
+        .time-header {
+            background: var(--bg-app);
+            border-radius: var(--radius-sm);
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 6px 4px;
+        }
+        .ot-label {
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+            padding: 8px;
+        }
+        .countdown-timer {
+            font-family: 'Outfit', monospace;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="brand-icon"><i class="fas fa-heart-pulse"></i></div>
+            <div><div class="brand-title">AURA HEALTH</div><div class="brand-subtitle">Enterprise Medical</div></div>
+        </div>
+        <nav class="sidebar-menu">
+            <div class="menu-category">Main Overview</div>
+            <a href="index.html" class="nav-item"><i class="fas fa-chart-pie"></i><span>Dashboard</span></a>
+            <a href="vitals.html" class="nav-item"><i class="fas fa-heart-pulse" style="color:var(--accent-rose)"></i><span>Live ICU Vitals</span></a>
+            <div class="menu-category">AI & Smart Tools</div>
+            <a href="ai_triage.html" class="nav-item"><i class="fas fa-robot" style="color:var(--primary)"></i><span>AI Symptom Triage</span></a>
+            <a href="blood_bank.html" class="nav-item"><i class="fas fa-droplet" style="color:var(--accent-rose)"></i><span>Blood Bank Matcher</span></a>
+            <a href="floor_map.html" class="nav-item"><i class="fas fa-map-location-dot" style="color:var(--accent-teal)"></i><span>Hospital Floor Map</span></a>
+            <div class="menu-category">Emergency Services</div>
+            <a href="ambulance_tracking.html" class="nav-item"><i class="fas fa-truck-medical" style="color:var(--accent-rose)"></i><span>Ambulance GPS Dispatch</span></a>
+            <div class="menu-category">Clinical Management</div>
+            <a href="patients.html" class="nav-item"><i class="fas fa-user-injured"></i><span>Patients Record</span></a>
+            <a href="doctors.html" class="nav-item"><i class="fas fa-user-md"></i><span>Doctors Directory</span></a>
+            <a href="appointments.html" class="nav-item"><i class="fas fa-calendar-check"></i><span>Appointments</span></a>
+            <a href="departments.html" class="nav-item"><i class="fas fa-hospital-user"></i><span>Departments & Beds</span></a>
+            <a href="lab_reports.html" class="nav-item"><i class="fas fa-microscope" style="color:var(--accent-purple)"></i><span>Lab Reports</span></a>
+            <a href="ot_schedule.html" class="nav-item active"><i class="fas fa-scalpel" style="color:var(--accent-amber)"></i><span>Operation Theater (OT)</span></a>
+            <a href="prescription.html" class="nav-item"><i class="fas fa-prescription" style="color:var(--accent-emerald)"></i><span>E-Prescription Pad</span></a>
+            <a href="staff_roster.html" class="nav-item"><i class="fas fa-id-badge" style="color:var(--accent-teal)"></i><span>Staff Duty Roster</span></a>
+            <div class="menu-category">Operations</div>
+            <a href="pharmacy.html" class="nav-item"><i class="fas fa-pills"></i><span>Pharmacy Stock</span></a>
+            <a href="billing.html" class="nav-item"><i class="fas fa-file-invoice-dollar"></i><span>Billing & Invoices</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-profile-card">
+                <img src="assets/images/doctor_female.jpg" alt="Admin" class="user-avatar">
+                <div class="user-info"><div class="user-name">Dr. Priya Sharma</div><div class="user-role">Medical Director</div></div>
+                <i class="fas fa-shield-halved" style="color:var(--accent-emerald)"></i>
+            </div>
+        </div>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="top-header">
+            <div class="search-bar"><i class="fas fa-search"></i><input type="text" placeholder="Search OT bookings..."></div>
+            <div class="header-actions">
+                <button class="icon-btn" id="themeToggleBtn"><i class="fas fa-moon"></i></button>
+                <button class="btn-primary" onclick="openModal('bookOTModal')"><i class="fas fa-plus"></i> Book OT Slot</button>
+            </div>
+        </header>
+
+        <main class="content-body">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title"><i class="fas fa-scalpel" style="color:var(--accent-amber)"></i> Operation Theater Scheduler & Countdown</h1>
+                    <p class="page-subtitle">Manage surgical bookings, OT readiness status, and live operation countdown timers</p>
+                </div>
+                <span class="status-pill critical" id="currentTimeDisplay" style="font-size:13px;padding:8px 16px;"><i class="fas fa-clock"></i> Loading...</span>
+            </div>
+
+            <!-- Live OT Status Cards -->
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:28px;">
+
+                <!-- OT 1 - Active Surgery -->
+                <div class="card" style="border:2px solid var(--accent-rose);background:rgba(244,63,94,0.04);">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:14px;">
+                        <span style="font-size:13px;font-weight:700;color:var(--text-muted);">OPERATION THEATER #1</span>
+                        <span class="status-pill critical" style="font-size:11px;animation:urgentPulse 2s infinite;">🔴 LIVE IN-PROGRESS</span>
+                    </div>
+                    <div style="font-family:'Outfit';font-size:18px;font-weight:700;margin-bottom:4px;">Coronary Bypass Surgery (CABG)</div>
+                    <div style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Patient: Suresh Kumar (#PAT-9821)</div>
+                    <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">OPERATION DURATION (Elapsed)</div>
+                    <div class="countdown-timer" style="color:var(--accent-rose);" id="otTimer1">02:14:36</div>
+                    <div style="font-size:12px;color:var(--text-muted);margin-top:8px;">
+                        <i class="fas fa-user-md"></i> Lead Surgeon: Dr. Rajesh Kumar &nbsp;|&nbsp; <i class="fas fa-syringe"></i> Anesthesia: Dr. P. Balan
+                    </div>
+                    <button class="btn-primary" style="width:100%;justify-content:center;margin-top:14px;background:var(--accent-rose);" onclick="showToast('Emergency scrub-out alert sent to Surgical Coordinator!', 'info')">
+                        <i class="fas fa-circle-exclamation"></i> Alert Coordinator
+                    </button>
+                </div>
+
+                <!-- OT 2 - Standby -->
+                <div class="card" style="border:2px solid var(--accent-emerald);background:rgba(16,185,129,0.04);">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:14px;">
+                        <span style="font-size:13px;font-weight:700;color:var(--text-muted);">OPERATION THEATER #2</span>
+                        <span class="status-pill available" style="font-size:11px;">✅ READY & STERILE</span>
+                    </div>
+                    <div style="font-family:'Outfit';font-size:18px;font-weight:700;margin-bottom:4px;">Knee Replacement Surgery</div>
+                    <div style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Patient: Vikram Rao — Scheduled 03:00 PM</div>
+                    <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">STARTS IN (Countdown)</div>
+                    <div class="countdown-timer" style="color:var(--accent-emerald);" id="otTimer2">03:45:24</div>
+                    <div style="font-size:12px;color:var(--text-muted);margin-top:8px;">
+                        <i class="fas fa-user-md"></i> Lead: Dr. Vikram Seth &nbsp;|&nbsp; <i class="fas fa-users"></i> Surgical Team B
+                    </div>
+                    <button class="btn-secondary" style="width:100%;margin-top:14px;" onclick="showToast('Pre-op checklist confirmed for OT #2!', 'success')">
+                        <i class="fas fa-clipboard-check"></i> Pre-Op Checklist
+                    </button>
+                </div>
+
+                <!-- OT 3 - Cleaning -->
+                <div class="card" style="border:2px solid var(--border-color);">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:14px;">
+                        <span style="font-size:13px;font-weight:700;color:var(--text-muted);">OPERATION THEATER #3</span>
+                        <span class="status-pill pending" style="font-size:11px;">🧹 SANITIZATION</span>
+                    </div>
+                    <div style="font-family:'Outfit';font-size:18px;font-weight:700;margin-bottom:4px;">Post-Op Deep Cleaning</div>
+                    <div style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Previous: Brain Tumor Resection — Dr. Ananya Roy</div>
+                    <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">AVAILABLE IN (Est.)</div>
+                    <div class="countdown-timer" style="color:var(--accent-amber);" id="otTimer3">01:20:00</div>
+                    <div style="font-size:12px;color:var(--text-muted);margin-top:8px;">
+                        <i class="fas fa-broom"></i> Sterilization Unit — Protocol A Active
+                    </div>
+                    <button class="btn-primary" style="width:100%;justify-content:center;margin-top:14px;" onclick="openModal('bookOTModal')">
+                        <i class="fas fa-calendar-plus"></i> Pre-Book Next Slot
+                    </button>
+                </div>
+            </div>
+
+            <!-- OT Daily Schedule Timeline -->
+            <div class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+                    <div>
+                        <h3 class="card-title"><i class="fas fa-calendar-day" style="color:var(--primary)"></i> Today's OT Schedule — August 10, 2026</h3>
+                        <p class="card-subtitle">Hover over blocks to view surgical team and duration</p>
+                    </div>
+                    <div style="display:flex;gap:10px;font-size:12px;">
+                        <span style="padding:4px 12px;background:rgba(2,132,199,0.15);color:var(--primary);border-radius:20px;font-weight:700;">Ongoing</span>
+                        <span style="padding:4px 12px;background:rgba(16,185,129,0.15);color:var(--accent-emerald);border-radius:20px;font-weight:700;">Scheduled</span>
+                        <span style="padding:4px 12px;background:rgba(100,116,139,0.15);color:var(--text-muted);border-radius:20px;font-weight:700;">Completed</span>
+                    </div>
+                </div>
+                <div class="ot-timeline">
+                    <div></div>
+                    <div class="time-header">7 AM</div><div class="time-header">8 AM</div><div class="time-header">9 AM</div>
+                    <div class="time-header">10 AM</div><div class="time-header">11 AM</div><div class="time-header">12 PM</div>
+                    <div class="time-header">1 PM</div><div class="time-header">2 PM</div><div class="time-header">3 PM</div>
+                    <div class="time-header">4 PM</div>
+
+                    <div class="ot-label">OT #1</div>
+                    <div class="ot-slot" style="opacity:0.5;border-color:var(--border-color);"><div style="font-size:10px;color:var(--text-muted)">✓ Completed</div><div style="font-size:11px;font-weight:700;">Gallbladder Removal</div></div>
+                    <div class="ot-slot" style="opacity:0.5;border-color:var(--border-color);"><div style="font-size:10px;color:var(--text-muted)">✓ Completed</div><div style="font-size:11px;font-weight:700;">Appendectomy</div></div>
+                    <div class="ot-slot emergency" style="grid-column:span 4;"><div style="font-size:10px;color:var(--accent-rose);font-weight:700;">🔴 IN PROGRESS (2h 14m)</div><div style="font-size:12px;font-weight:700;margin-top:2px;">Coronary Bypass (CABG) — Dr. Rajesh Kumar</div></div>
+                    <div class="ot-slot free"><div style="font-size:10px;color:var(--accent-emerald);font-weight:700;">✓ FREE</div><div style="font-size:11px;color:var(--text-muted);margin-top:4px;">Available</div></div>
+                    <div class="ot-slot free"><div style="font-size:10px;color:var(--accent-emerald);font-weight:700;">✓ FREE</div></div>
+                    <div class="ot-slot free"><div style="font-size:10px;color:var(--accent-emerald);font-weight:700;">✓ FREE</div></div>
+                    <div class="ot-slot free"><div style="font-size:10px;color:var(--accent-emerald);font-weight:700;">✓ FREE</div></div>
+
+                    <div class="ot-label">OT #2</div>
+                    <div class="ot-slot free" style="grid-column:span 3;"><div style="font-size:10px;color:var(--accent-emerald);">✓ FREE BLOCK</div></div>
+                    <div class="ot-slot occupied" style="grid-column:span 3;"><div style="font-size:10px;color:var(--primary);font-weight:700;">🔵 SCHEDULED</div><div style="font-size:12px;font-weight:700;margin-top:2px;">Brain Tumor Resection — Dr. Ananya Roy</div></div>
+                    <div class="ot-slot free"><div style="font-size:10px;color:var(--text-muted)">🧹 Cleaning</div></div>
+                    <div class="ot-slot occupied" style="grid-column:span 3;"><div style="font-size:10px;color:var(--accent-emerald);font-weight:700;">🟢 UPCOMING 3PM</div><div style="font-size:12px;font-weight:700;margin-top:2px;">Knee Replacement — Dr. Vikram Seth</div></div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- Book OT Modal -->
+<div class="modal-overlay" id="bookOTModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <div>
+                <h3 class="card-title"><i class="fas fa-scalpel" style="color:var(--accent-amber)"></i> Book Operation Theater Slot</h3>
+                <p class="card-subtitle">Reserve a sterile OT block for scheduled surgical procedure</p>
+            </div>
+            <button class="modal-close" onclick="closeModal('bookOTModal')">&times;</button>
+        </div>
+        <form onsubmit="event.preventDefault(); showToast('OT Slot booked & surgical team notified!', 'success'); closeModal('bookOTModal');">
+            <div class="form-group"><label>Patient Name & ID</label><input type="text" class="form-control" placeholder="e.g. Anita Patel (#PAT-9820)" required></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                <div class="form-group"><label>Surgical Procedure</label><input type="text" class="form-control" placeholder="e.g. Knee Replacement" required></div>
+                <div class="form-group"><label>Lead Surgeon</label><select class="form-control" required><option>Dr. Rajesh Kumar (Cardiology)</option><option>Dr. Ananya Roy (Neuro)</option><option>Dr. Vikram Seth (Ortho)</option></select></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;">
+                <div class="form-group"><label>OT Theater</label><select class="form-control"><option>OT #1</option><option>OT #2</option><option>OT #3</option></select></div>
+                <div class="form-group"><label>Date</label><input type="date" class="form-control" required></div>
+                <div class="form-group"><label>Start Time</label><input type="time" class="form-control" required></div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:12px;margin-top:20px;">
+                <button type="button" class="btn-secondary" onclick="closeModal('bookOTModal')">Cancel</button>
+                <button type="submit" class="btn-primary"><i class="fas fa-calendar-check"></i> Confirm Booking</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+function updateClock() {
+    const now = new Date();
+    document.getElementById('currentTimeDisplay').innerHTML = `<i class="fas fa-clock"></i> ${now.toLocaleTimeString('en-IN')}`;
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+let elapsed = 2*3600 + 14*60 + 36;
+function tickTimers() {
+    elapsed++;
+    const h = String(Math.floor(elapsed/3600)).padStart(2,'0');
+    const m = String(Math.floor((elapsed%3600)/60)).padStart(2,'0');
+    const s = String(elapsed%60).padStart(2,'0');
+    const el = document.getElementById('otTimer1');
+    if(el) el.textContent = `${h}:${m}:${s}`;
+
+    let cd2 = 3*3600 + 45*60 + 24 - elapsed + 2*3600 + 14*60 + 36;
+    if(cd2 < 0) cd2 = 0;
+    const h2=String(Math.floor(cd2/3600)).padStart(2,'0'), m2=String(Math.floor((cd2%3600)/60)).padStart(2,'0'), s2=String(cd2%60).padStart(2,'0');
+    const el2 = document.getElementById('otTimer2');
+    if(el2) el2.textContent = `${h2}:${m2}:${s2}`;
+}
+setInterval(tickTimers, 1000);
+</script>
+</body>
+</html>

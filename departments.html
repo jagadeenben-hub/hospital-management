@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departments & Beds - Aura Healthcare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="brand-icon"><i class="fas fa-heart-pulse"></i></div>
+            <div>
+                <div class="brand-title">AURA HEALTH</div>
+                <div class="brand-subtitle">Enterprise Medical</div>
+            </div>
+        </div>
+        <nav class="sidebar-menu">
+            <div class="menu-category">Main Overview</div>
+            <a href="index.html" class="nav-item"><i class="fas fa-chart-pie"></i><span>Dashboard</span></a>
+            <a href="vitals.html" class="nav-item"><i class="fas fa-heart-pulse" style="color: var(--accent-rose);"></i><span>Live ICU Vitals</span></a>
+            <div class="menu-category">Clinical Management</div>
+            <a href="patients.html" class="nav-item"><i class="fas fa-user-injured"></i><span>Patients Record</span></a>
+            <a href="doctors.html" class="nav-item"><i class="fas fa-user-md"></i><span>Doctors Directory</span></a>
+            <a href="appointments.html" class="nav-item"><i class="fas fa-calendar-check"></i><span>Appointments</span></a>
+            <a href="departments.html" class="nav-item active"><i class="fas fa-hospital-user"></i><span>Departments & Beds</span></a>
+            <a href="lab_reports.html" class="nav-item"><i class="fas fa-microscope" style="color: var(--accent-purple);"></i><span>Lab Reports</span></a>
+            <a href="ambulance.html" class="nav-item"><i class="fas fa-truck-medical" style="color: var(--accent-rose);"></i><span>Ambulance GPS</span></a>
+            <div class="menu-category">Operations</div>
+            <a href="pharmacy.html" class="nav-item"><i class="fas fa-pills"></i><span>Pharmacy Stock</span></a>
+            <a href="billing.html" class="nav-item"><i class="fas fa-file-invoice-dollar"></i><span>Billing & Invoices</span></a>
+            <div class="menu-category">Account</div>
+            <a href="login.html" class="nav-item"><i class="fas fa-right-from-bracket" style="color: var(--accent-amber);"></i><span>Logout</span></a>
+        </nav>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="top-header">
+            <div class="search-bar"><i class="fas fa-search"></i><input type="text" id="tableSearchInput" placeholder="Search departments..."></div>
+            <div class="header-actions"><button class="icon-btn" id="themeToggleBtn"><i class="fas fa-moon"></i></button></div>
+        </header>
+
+        <main class="content-body">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Hospital Departments & Infrastructure</h1>
+                    <p class="page-subtitle">Bed capacity, wing supervisors, emergency units, and occupancy analytics</p>
+                </div>
+            </div>
+
+            <div class="dashboard-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="card">
+                    <h3 class="card-title">Cardiology Department</h3>
+                    <p class="card-subtitle">Head: Dr. Rajesh Kumar</p>
+                    <div style="margin: 20px 0;">
+                        <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px;">
+                            <span>Bed Occupancy Rate</span>
+                            <strong>32 / 40 Beds (80%)</strong>
+                        </div>
+                        <div style="width: 100%; height: 8px; background: var(--border-color); border-radius: 99px; overflow: hidden;">
+                            <div style="width: 80%; height: 100%; background: #0284c7;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">Neurology & Neurosurgery</h3>
+                    <p class="card-subtitle">Head: Dr. Ananya Roy</p>
+                    <div style="margin: 20px 0;">
+                        <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px;">
+                            <span>Bed Occupancy Rate</span>
+                            <strong>22 / 25 Beds (88%)</strong>
+                        </div>
+                        <div style="width: 100%; height: 8px; background: var(--border-color); border-radius: 99px; overflow: hidden;">
+                            <div style="width: 88%; height: 100%; background: #8b5cf6;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

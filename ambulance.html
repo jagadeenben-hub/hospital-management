@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ambulance GPS Fleet Dispatch - Aura Healthcare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="brand-icon"><i class="fas fa-heart-pulse"></i></div>
+            <div>
+                <div class="brand-title">AURA HEALTH</div>
+                <div class="brand-subtitle">Enterprise Medical</div>
+            </div>
+        </div>
+        <nav class="sidebar-menu">
+            <div class="menu-category">Main Overview</div>
+            <a href="index.html" class="nav-item"><i class="fas fa-chart-pie"></i><span>Dashboard</span></a>
+            <a href="vitals.html" class="nav-item"><i class="fas fa-heart-pulse" style="color: var(--accent-rose);"></i><span>Live ICU Vitals</span></a>
+            <div class="menu-category">Clinical Management</div>
+            <a href="patients.html" class="nav-item"><i class="fas fa-user-injured"></i><span>Patients Record</span></a>
+            <a href="doctors.html" class="nav-item"><i class="fas fa-user-md"></i><span>Doctors Directory</span></a>
+            <a href="appointments.html" class="nav-item"><i class="fas fa-calendar-check"></i><span>Appointments</span></a>
+            <a href="departments.html" class="nav-item"><i class="fas fa-hospital-user"></i><span>Departments & Beds</span></a>
+            <a href="lab_reports.html" class="nav-item"><i class="fas fa-microscope" style="color: var(--accent-purple);"></i><span>Lab Reports</span></a>
+            <a href="ambulance.html" class="nav-item active"><i class="fas fa-truck-medical" style="color: var(--accent-rose);"></i><span>Ambulance GPS</span></a>
+            <div class="menu-category">Operations</div>
+            <a href="pharmacy.html" class="nav-item"><i class="fas fa-pills"></i><span>Pharmacy Stock</span></a>
+            <a href="billing.html" class="nav-item"><i class="fas fa-file-invoice-dollar"></i><span>Billing & Invoices</span></a>
+            <div class="menu-category">Account</div>
+            <a href="login.html" class="nav-item"><i class="fas fa-right-from-bracket" style="color: var(--accent-amber);"></i><span>Logout</span></a>
+        </nav>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="top-header">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="tableSearchInput" placeholder="Search ambulance fleet...">
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" id="themeToggleBtn"><i class="fas fa-moon"></i></button>
+                <button class="btn-primary" style="background: var(--accent-rose);" onclick="showToast('Emergency SOS Dispatch Alert Broadcasted!', 'success')"><i class="fas fa-ambulance"></i> Dispatch Emergency</button>
+            </div>
+        </header>
+
+        <main class="content-body">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title"><i class="fas fa-truck-medical" style="color: var(--accent-rose);"></i> Emergency Ambulance GPS Fleet Dispatch</h1>
+                    <p class="page-subtitle">Real-time vehicle tracking, driver communications, and 108 emergency triage response</p>
+                </div>
+                <button class="btn-primary" style="background: var(--accent-rose);" onclick="showToast('SOS Dispatch Unit Triggered!', 'success')"><i class="fas fa-phone-volume"></i> Emergency SOS (108)</button>
+            </div>
+
+            <!-- Fleet Grid -->
+            <div class="dashboard-grid" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="card" style="border-left: 4px solid var(--accent-rose);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <span style="font-weight: 700; font-size: 16px;">AMBULANCE #01 (ICU Van)</span>
+                        <span class="status-pill critical"><i class="fas fa-siren"></i> En-Route</span>
+                    </div>
+                    <div style="font-size: 13px; color: var(--text-muted); display: flex; flex-direction: column; gap: 8px;">
+                        <div><i class="fas fa-car" style="width: 20px;"></i> Vehicle: TN-01-AM-9901</div>
+                        <div><i class="fas fa-user-ninja" style="width: 20px;"></i> Driver: M. Saravanan (+91 98111 22233)</div>
+                        <div><i class="fas fa-location-dot" style="width: 20px;"></i> Destination: Anna Nagar Sector 4</div>
+                        <div><i class="fas fa-stopwatch" style="width: 20px; color: var(--accent-rose);"></i> <strong>ETA: 6 Mins</strong></div>
+                    </div>
+                    <button class="btn-primary" style="width: 100%; margin-top: 16px; justify-content: center; background: var(--accent-rose);" onclick="showToast('Calling Driver M. Saravanan...', 'info')">
+                        <i class="fas fa-phone"></i> Call Driver
+                    </button>
+                </div>
+
+                <div class="card" style="border-left: 4px solid var(--accent-emerald);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <span style="font-weight: 700; font-size: 16px;">AMBULANCE #02 (Basic Support)</span>
+                        <span class="status-pill available"><i class="fas fa-check"></i> Available at Base</span>
+                    </div>
+                    <div style="font-size: 13px; color: var(--text-muted); display: flex; flex-direction: column; gap: 8px;">
+                        <div><i class="fas fa-car" style="width: 20px;"></i> Vehicle: TN-01-AM-9902</div>
+                        <div><i class="fas fa-user-ninja" style="width: 20px;"></i> Driver: K. Velu (+91 98111 22244)</div>
+                        <div><i class="fas fa-location-dot" style="width: 20px;"></i> Location: Main Gate Bay 2</div>
+                        <div><i class="fas fa-gas-pump" style="width: 20px;"></i> Fuel: 95%</div>
+                    </div>
+                    <button class="btn-primary" style="width: 100%; margin-top: 16px; justify-content: center;" onclick="showToast('Ambulance #02 Dispatched!', 'success')">
+                        <i class="fas fa-paper-plane"></i> Dispatch Now
+                    </button>
+                </div>
+
+                <div class="card" style="border-left: 4px solid var(--primary);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <span style="font-weight: 700; font-size: 16px;">AMBULANCE #03 (Neonatal Unit)</span>
+                        <span class="status-pill available"><i class="fas fa-check"></i> Available at Base</span>
+                    </div>
+                    <div style="font-size: 13px; color: var(--text-muted); display: flex; flex-direction: column; gap: 8px;">
+                        <div><i class="fas fa-car" style="width: 20px;"></i> Vehicle: TN-01-AM-9903</div>
+                        <div><i class="fas fa-user-ninja" style="width: 20px;"></i> Driver: R. Loganathan (+91 98111 22255)</div>
+                        <div><i class="fas fa-location-dot" style="width: 20px;"></i> Location: Pediatric Bay</div>
+                        <div><i class="fas fa-gas-pump" style="width: 20px;"></i> Fuel: 88%</div>
+                    </div>
+                    <button class="btn-primary" style="width: 100%; margin-top: 16px; justify-content: center;" onclick="showToast('Ambulance #03 Dispatched!', 'success')">
+                        <i class="fas fa-paper-plane"></i> Dispatch Now
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

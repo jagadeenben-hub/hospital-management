@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Bank Inventory & Donor Matcher - Aura Healthcare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="brand-icon"><i class="fas fa-heart-pulse"></i></div>
+            <div>
+                <div class="brand-title">AURA HEALTH</div>
+                <div class="brand-subtitle">Enterprise Medical</div>
+            </div>
+        </div>
+        <nav class="sidebar-menu">
+            <div class="menu-category">Main Overview</div>
+            <a href="index.html" class="nav-item"><i class="fas fa-chart-pie"></i><span>Dashboard</span></a>
+            <a href="vitals.html" class="nav-item"><i class="fas fa-heart-pulse" style="color: var(--accent-rose);"></i><span>Live ICU Vitals</span></a>
+            <div class="menu-category">AI & Blood Bank</div>
+            <a href="ai_triage.html" class="nav-item"><i class="fas fa-robot" style="color: var(--primary);"></i><span>AI Symptom Triage</span></a>
+            <a href="blood_bank.html" class="nav-item active"><i class="fas fa-droplet" style="color: var(--accent-rose);"></i><span>Blood Bank Matcher</span></a>
+            <div class="menu-category">Emergency Services</div>
+            <a href="ambulance_tracking.html" class="nav-item"><i class="fas fa-truck-medical" style="color: var(--accent-rose);"></i><span>Book & Track Dispatch</span></a>
+            <a href="ambulance.html" class="nav-item"><i class="fas fa-list-check"></i><span>Fleet Roster</span></a>
+            <div class="menu-category">Clinical Management</div>
+            <a href="patients.html" class="nav-item"><i class="fas fa-user-injured"></i><span>Patients Record</span></a>
+            <a href="doctors.html" class="nav-item"><i class="fas fa-user-md"></i><span>Doctors Directory</span></a>
+            <a href="appointments.html" class="nav-item"><i class="fas fa-calendar-check"></i><span>Appointments</span></a>
+            <a href="departments.html" class="nav-item"><i class="fas fa-hospital-user"></i><span>Departments & Beds</span></a>
+            <a href="lab_reports.html" class="nav-item"><i class="fas fa-microscope" style="color: var(--accent-purple);"></i><span>Lab Reports</span></a>
+            <div class="menu-category">Operations</div>
+            <a href="pharmacy.html" class="nav-item"><i class="fas fa-pills"></i><span>Pharmacy Stock</span></a>
+            <a href="billing.html" class="nav-item"><i class="fas fa-file-invoice-dollar"></i><span>Billing & Invoices</span></a>
+        </nav>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="top-header">
+            <div class="search-bar"><i class="fas fa-search"></i><input type="text" placeholder="Search blood group or donors..."></div>
+            <div class="header-actions">
+                <button class="icon-btn" id="themeToggleBtn"><i class="fas fa-moon"></i></button>
+                <button class="btn-primary" style="background: var(--accent-rose);" onclick="openModal('addDonorModal')"><i class="fas fa-hand-holding-medical"></i> Register Donor</button>
+            </div>
+        </header>
+
+        <main class="content-body">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title"><i class="fas fa-droplet" style="color: var(--accent-rose);"></i> Blood Bank Inventory & Emergency Donor Matcher</h1>
+                    <p class="page-subtitle">Real-time blood bag stock tracking, component separation, and urgent donor SMS alert broadcast</p>
+                </div>
+                <button class="btn-primary" style="background: var(--accent-rose);" onclick="showToast('Urgent SMS Broadcast Sent to 85 O- Negative Donors!', 'success')"><i class="fas fa-bullhorn"></i> Emergency Broadcast</button>
+            </div>
+
+            <!-- Blood Units Available KPI Cards Grid -->
+            <div class="dashboard-grid" style="grid-template-columns: repeat(5, 1fr); margin-bottom: 28px;">
+                <div class="stat-card" style="--card-accent: #ef4444; --icon-bg: #ffe4e6; --icon-color: #ef4444;">
+                    <div class="stat-header"><div class="stat-icon"><i class="fas fa-droplet"></i></div><span class="stat-badge badge-up">A+</span></div>
+                    <div class="stat-value">42</div>
+                    <div class="stat-label">Units Available</div>
+                </div>
+
+                <div class="stat-card" style="--card-accent: #0284c7; --icon-bg: #e0f2fe; --icon-color: #0284c7;">
+                    <div class="stat-header"><div class="stat-icon"><i class="fas fa-droplet"></i></div><span class="stat-badge badge-up">B+</span></div>
+                    <div class="stat-value">58</div>
+                    <div class="stat-label">Units Available</div>
+                </div>
+
+                <div class="stat-card" style="--card-accent: #10b981; --icon-bg: #d1fae5; --icon-color: #10b981;">
+                    <div class="stat-header"><div class="stat-icon"><i class="fas fa-droplet"></i></div><span class="stat-badge badge-up">O+</span></div>
+                    <div class="stat-value">75</div>
+                    <div class="stat-label">Units Available</div>
+                </div>
+
+                <div class="stat-card" style="--card-accent: #8b5cf6; --icon-bg: #f3e8ff; --icon-color: #8b5cf6;">
+                    <div class="stat-header"><div class="stat-icon"><i class="fas fa-droplet"></i></div><span class="stat-badge badge-up">AB+</span></div>
+                    <div class="stat-value">18</div>
+                    <div class="stat-label">Units Available</div>
+                </div>
+
+                <div class="stat-card" style="--card-accent: #f43f5e; --icon-bg: #ffe4e6; --icon-color: #f43f5e;">
+                    <div class="stat-header"><div class="stat-icon"><i class="fas fa-triangle-exclamation"></i></div><span class="stat-badge badge-down">O- (Low)</span></div>
+                    <div class="stat-value" style="color: var(--accent-rose);">4</div>
+                    <div class="stat-label">Urgent Need</div>
+                </div>
+            </div>
+
+            <!-- Donor Directory Table -->
+            <div class="card">
+                <div class="table-responsive">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Donor ID</th>
+                                <th>Donor Name</th>
+                                <th>Blood Group</th>
+                                <th>Phone</th>
+                                <th>Last Donation</th>
+                                <th>Eligibility Status</th>
+                                <th>Request Match</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>#DNR-102</strong></td>
+                                <td><strong>K. Vijaykumar</strong></td>
+                                <td><span class="status-pill critical">O Negative (O-)</span></td>
+                                <td>+91 98400 11223</td>
+                                <td>15 Apr 2026</td>
+                                <td><span class="status-pill available">Eligible Now</span></td>
+                                <td><button class="btn-primary" style="padding: 6px 12px; font-size: 12px;" onclick="showToast('Urgent Blood Request SMS sent to K. Vijaykumar', 'success')"><i class="fas fa-paper-plane"></i> Alert Donor</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<div class="modal-overlay" id="addDonorModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 class="card-title">Register Blood Donor</h3>
+            <button class="modal-close" onclick="closeModal('addDonorModal')">&times;</button>
+        </div>
+        <form onsubmit="event.preventDefault(); showToast('Donor registered!', 'success'); closeModal('addDonorModal');">
+            <div class="form-group"><label>Donor Name</label><input type="text" class="form-control" required></div>
+            <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px;">
+                <button type="button" class="btn-secondary" onclick="closeModal('addDonorModal')">Cancel</button>
+                <button type="submit" class="btn-primary">Register</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

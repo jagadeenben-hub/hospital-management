@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Health Symptom Checker & Triage - Aura Healthcare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="brand-icon"><i class="fas fa-heart-pulse"></i></div>
+            <div>
+                <div class="brand-title">AURA HEALTH</div>
+                <div class="brand-subtitle">Enterprise Medical</div>
+            </div>
+        </div>
+        <nav class="sidebar-menu">
+            <div class="menu-category">Main Overview</div>
+            <a href="index.html" class="nav-item"><i class="fas fa-chart-pie"></i><span>Dashboard</span></a>
+            <a href="vitals.html" class="nav-item"><i class="fas fa-heart-pulse" style="color: var(--accent-rose);"></i><span>Live ICU Vitals</span></a>
+            <div class="menu-category">AI Clinical Tools</div>
+            <a href="ai_triage.html" class="nav-item active"><i class="fas fa-robot" style="color: var(--primary);"></i><span>AI Symptom Triage</span></a>
+            <a href="blood_bank.html" class="nav-item"><i class="fas fa-droplet" style="color: var(--accent-rose);"></i><span>Blood Bank Matcher</span></a>
+            <div class="menu-category">Emergency Services</div>
+            <a href="ambulance_tracking.html" class="nav-item"><i class="fas fa-truck-medical" style="color: var(--accent-rose);"></i><span>Book & Track Dispatch</span></a>
+            <a href="ambulance.html" class="nav-item"><i class="fas fa-list-check"></i><span>Fleet Roster</span></a>
+            <div class="menu-category">Clinical Management</div>
+            <a href="patients.html" class="nav-item"><i class="fas fa-user-injured"></i><span>Patients Record</span></a>
+            <a href="doctors.html" class="nav-item"><i class="fas fa-user-md"></i><span>Doctors Directory</span></a>
+            <a href="appointments.html" class="nav-item"><i class="fas fa-calendar-check"></i><span>Appointments</span></a>
+            <a href="departments.html" class="nav-item"><i class="fas fa-hospital-user"></i><span>Departments & Beds</span></a>
+            <a href="lab_reports.html" class="nav-item"><i class="fas fa-microscope" style="color: var(--accent-purple);"></i><span>Lab Reports</span></a>
+            <div class="menu-category">Operations</div>
+            <a href="pharmacy.html" class="nav-item"><i class="fas fa-pills"></i><span>Pharmacy Stock</span></a>
+            <a href="billing.html" class="nav-item"><i class="fas fa-file-invoice-dollar"></i><span>Billing & Invoices</span></a>
+        </nav>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="top-header">
+            <div class="search-bar"><i class="fas fa-search"></i><input type="text" placeholder="Ask AI Health Assistant..."></div>
+            <div class="header-actions"><button class="icon-btn" id="themeToggleBtn"><i class="fas fa-moon"></i></button></div>
+        </header>
+
+        <main class="content-body">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title"><i class="fas fa-robot" style="color: var(--primary);"></i> AI Health Symptom Checker & Clinical Triage</h1>
+                    <p class="page-subtitle">Machine learning preliminary diagnosis & emergency risk score evaluation</p>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+
+                <!-- Symptom Selector Form -->
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-stethoscope" style="color: var(--primary);"></i> Patient Symptoms Assessment</h3>
+                    <p class="card-subtitle">Select reported clinical symptoms for AI analysis</p>
+
+                    <form onsubmit="event.preventDefault(); runAiAnalysis();" style="margin-top: 20px;">
+                        <div class="form-group">
+                            <label>Primary Complaint / Symptom</label>
+                            <select class="form-control" id="symptomSelect">
+                                <option value="chest_pain">Severe Acute Chest Pain & Radiating Arm Numbness</option>
+                                <option value="headache">Chronic Migraine & Sudden Visual Disturbance</option>
+                                <option value="fever">High Grade Fever (103°F) & Body Chills</option>
+                                <option value="fracture">Severe Joint Trauma / Suspected Fracture</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Symptom Duration</label>
+                            <select class="form-control">
+                                <option>Less than 1 Hour (Sudden Onset)</option>
+                                <option>1 to 6 Hours</option>
+                                <option>More than 24 Hours</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Pre-existing Medical Conditions</label>
+                            <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px;">
+                                <label style="font-size: 13px;"><input type="checkbox" checked> Hypertension</label>
+                                <label style="font-size: 13px;"><input type="checkbox" checked> Diabetes Type-2</label>
+                                <label style="font-size: 13px;"><input type="checkbox"> Asthma</label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; padding: 14px; margin-top: 10px;">
+                            <i class="fas fa-brain"></i> Analyze Symptoms with AI
+                        </button>
+                    </form>
+                </div>
+
+                <!-- AI Output Result Box -->
+                <div class="card" id="aiResultCard" style="border: 2px solid var(--accent-rose); background: rgba(244,63,94,0.03);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                        <span class="status-pill critical" style="font-size: 13px;"><i class="fas fa-triangle-exclamation"></i> HIGH EMERGENCY RISK</span>
+                        <span style="font-size: 12px; color: var(--text-muted);">AI Confidence: <strong>96.4%</strong></span>
+                    </div>
+
+                    <h3 class="card-title" style="color: var(--accent-rose); font-size: 22px;">Suspected Condition: Acute Coronary Syndrome</h3>
+                    <p style="font-size: 14px; color: var(--text-muted); margin-top: 6px; line-height: 1.6;" id="aiAnalysisText">
+                        The combination of sudden radiating chest pain, hypertension history, and age indicators strongly suggests an acute ischemic cardiac event.
+                    </p>
+
+                    <div style="margin: 20px 0; padding: 16px; background: var(--bg-card); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                        <strong style="font-size: 13px; color: var(--text-main);">RECOMMENDED IMMEDIATE CLINICAL ACTION:</strong>
+                        <ul style="margin-top: 8px; font-size: 13px; color: var(--text-muted); padding-left: 20px;">
+                            <li>Direct Triage: Route patient immediately to <strong>Emergency ICU Wing</strong>.</li>
+                            <li>Order Stat Tests: Troponin-I Serum Test & 12-Lead ECG.</li>
+                            <li>Assigned Specialist: <strong>Dr. Rajesh Kumar (Cardiology)</strong>.</li>
+                        </ul>
+                    </div>
+
+                    <div style="display: flex; gap: 12px;">
+                        <a href="ambulance_tracking.html" class="btn-primary" style="flex: 1; justify-content: center; background: var(--accent-rose);">
+                            <i class="fas fa-ambulance"></i> Dispatch ICU Ambulance
+                        </a>
+                        <a href="doctors.html" class="btn-secondary" style="flex: 1; text-align: center;">
+                            Consult Doctor
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+function runAiAnalysis() {
+    showToast('AI Neural Network Analyzing Symptoms...', 'info');
+}
+</script>
+</body>
+</html>

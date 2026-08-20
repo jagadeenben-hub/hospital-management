@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctors Directory - Aura Healthcare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-container">
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="brand-icon"><i class="fas fa-heart-pulse"></i></div>
+            <div>
+                <div class="brand-title">AURA HEALTH</div>
+                <div class="brand-subtitle">Enterprise Medical</div>
+            </div>
+        </div>
+        <nav class="sidebar-menu">
+            <div class="menu-category">Main Overview</div>
+            <a href="index.html" class="nav-item"><i class="fas fa-chart-pie"></i><span>Dashboard</span></a>
+            <a href="vitals.html" class="nav-item"><i class="fas fa-heart-pulse" style="color: var(--accent-rose);"></i><span>Live ICU Vitals</span></a>
+            <div class="menu-category">Clinical Management</div>
+            <a href="patients.html" class="nav-item"><i class="fas fa-user-injured"></i><span>Patients Record</span></a>
+            <a href="doctors.html" class="nav-item active"><i class="fas fa-user-md"></i><span>Doctors Directory</span></a>
+            <a href="appointments.html" class="nav-item"><i class="fas fa-calendar-check"></i><span>Appointments</span></a>
+            <a href="departments.html" class="nav-item"><i class="fas fa-hospital-user"></i><span>Departments & Beds</span></a>
+            <a href="lab_reports.html" class="nav-item"><i class="fas fa-microscope" style="color: var(--accent-purple);"></i><span>Lab Reports</span></a>
+            <a href="ambulance.html" class="nav-item"><i class="fas fa-truck-medical" style="color: var(--accent-rose);"></i><span>Ambulance GPS</span></a>
+            <div class="menu-category">Operations</div>
+            <a href="pharmacy.html" class="nav-item"><i class="fas fa-pills"></i><span>Pharmacy Stock</span></a>
+            <a href="billing.html" class="nav-item"><i class="fas fa-file-invoice-dollar"></i><span>Billing & Invoices</span></a>
+            <div class="menu-category">Account</div>
+            <a href="login.html" class="nav-item"><i class="fas fa-right-from-bracket" style="color: var(--accent-amber);"></i><span>Logout</span></a>
+        </nav>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="top-header">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="tableSearchInput" placeholder="Search doctors...">
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" id="themeToggleBtn"><i class="fas fa-moon"></i></button>
+            </div>
+        </header>
+
+        <main class="content-body">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Medical Specialists & Consultants</h1>
+                    <p class="page-subtitle">Roster of senior surgeons, department heads, and attending physicians</p>
+                </div>
+            </div>
+
+            <div class="doctors-grid">
+                <div class="doctor-card">
+                    <div class="doctor-img-box">
+                        <img src="assets/images/doctor_male.jpg" alt="Dr. Rajesh Kumar">
+                        <span class="status-pill available" style="position: absolute; top: 12px; right: 12px;"><i class="fas fa-circle" style="font-size: 8px;"></i> Available Today</span>
+                    </div>
+                    <div class="doctor-body">
+                        <div class="doctor-name">Dr. Rajesh Kumar, MD</div>
+                        <div class="doctor-specialty"><i class="fas fa-heart-pulse"></i> Senior Cardiologist</div>
+                        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">18+ years experience in interventional cardiology and cardiovascular surgeries.</p>
+                        <button class="btn-primary" style="width: 100%; justify-content: center;" onclick="showToast('Appointment modal opened for Dr. Rajesh Kumar', 'info')"><i class="fas fa-calendar-check"></i> Book Consultation</button>
+                    </div>
+                </div>
+
+                <div class="doctor-card">
+                    <div class="doctor-img-box">
+                        <img src="assets/images/doctor_female.jpg" alt="Dr. Ananya Roy">
+                        <span class="status-pill available" style="position: absolute; top: 12px; right: 12px;"><i class="fas fa-circle" style="font-size: 8px;"></i> In Surgery</span>
+                    </div>
+                    <div class="doctor-body">
+                        <div class="doctor-name">Dr. Ananya Roy, DM</div>
+                        <div class="doctor-specialty"><i class="fas fa-brain"></i> Chief Neurosurgeon</div>
+                        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">Specialist in cerebrovascular disorders, brain tumor resections, and spine surgery.</p>
+                        <button class="btn-primary" style="width: 100%; justify-content: center;" onclick="showToast('Appointment modal opened for Dr. Ananya Roy', 'info')"><i class="fas fa-calendar-check"></i> Book Consultation</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

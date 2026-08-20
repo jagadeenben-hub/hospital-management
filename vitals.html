@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICU Patient Telemetry & Vitals Monitor - Aura Healthcare</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-container">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="brand-icon"><i class="fas fa-heart-pulse"></i></div>
+            <div>
+                <div class="brand-title">AURA HEALTH</div>
+                <div class="brand-subtitle">Enterprise Medical</div>
+            </div>
+        </div>
+        <nav class="sidebar-menu">
+            <div class="menu-category">Main Overview</div>
+            <a href="index.html" class="nav-item"><i class="fas fa-chart-pie"></i><span>Dashboard</span></a>
+            <a href="vitals.html" class="nav-item active"><i class="fas fa-heart-pulse" style="color: var(--accent-rose);"></i><span>Live ICU Vitals</span></a>
+            <div class="menu-category">Clinical Management</div>
+            <a href="patients.html" class="nav-item"><i class="fas fa-user-injured"></i><span>Patients Record</span></a>
+            <a href="doctors.html" class="nav-item"><i class="fas fa-user-md"></i><span>Doctors Directory</span></a>
+            <a href="appointments.html" class="nav-item"><i class="fas fa-calendar-check"></i><span>Appointments</span></a>
+            <a href="departments.html" class="nav-item"><i class="fas fa-hospital-user"></i><span>Departments & Beds</span></a>
+            <div class="menu-category">Operations</div>
+            <a href="pharmacy.html" class="nav-item"><i class="fas fa-pills"></i><span>Pharmacy Stock</span></a>
+            <a href="billing.html" class="nav-item"><i class="fas fa-file-invoice-dollar"></i><span>Billing & Invoices</span></a>
+            <div class="menu-category">Account</div>
+            <a href="login.html" class="nav-item"><i class="fas fa-right-from-bracket" style="color: var(--accent-amber);"></i><span>Logout / Relogin</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-profile-card">
+                <img src="assets/images/doctor_female.jpg" alt="Admin Avatar" class="user-avatar">
+                <div class="user-info">
+                    <div class="user-name">Dr. Priya Sharma</div>
+                    <div class="user-role">Medical Director</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="top-header">
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="tableSearchInput" placeholder="Search patients, doctors, records, invoices...">
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" id="themeToggleBtn" title="Toggle Dark/Light Mode"><i class="fas fa-moon"></i></button>
+                <button class="icon-btn" onclick="showToast('You have 3 unread emergency notifications!', 'info')" title="Notifications"><i class="fas fa-bell"></i><span class="notification-dot"></span></button>
+                <button class="btn-primary" onclick="openModal('quickAppointmentModal')"><i class="fas fa-plus-circle"></i> Quick Action</button>
+            </div>
+        </header>
+
+        <main class="content-body">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title"><i class="fas fa-heart-pulse" style="color: var(--accent-rose);"></i> ICU Live Telemetry & Vitals Monitor</h1>
+                    <p class="page-subtitle">Real-time electrocardiogram (ECG), SpO2 oxygenation, and blood pressure telemetry</p>
+                </div>
+                <span class="status-pill active" style="font-size: 13px; padding: 8px 16px;">
+                    <i class="fas fa-satellite-dish"></i> Sensor Grid Connected
+                </span>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-bottom: 28px;">
+                <div class="card" style="background: #050811; border: 1px solid #1e293b; color: #34d399; position: relative;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; padding-bottom: 14px; margin-bottom: 16px;">
+                        <div>
+                            <span style="font-size: 12px; color: #64748b; text-transform: uppercase; font-weight: 700;">BED #01 - ICU TRAUMA WING</span>
+                            <h3 style="font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 700; color: #ffffff;">Suresh Kumar (#PAT-9821)</h3>
+                        </div>
+                        <span class="status-pill critical" style="font-size: 11px;">ICU Critical Care</span>
+                    </div>
+
+                    <!-- Animated Realtime ECG Sweeping Waveform Canvas -->
+                    <div style="width: 100%; height: 240px; position: relative; background: radial-gradient(circle, rgba(16,185,129,0.05) 0%, rgba(5,8,17,1) 100%); border-radius: var(--radius-md); overflow: hidden; border: 1px solid rgba(16,185,129,0.2);">
+                        <canvas id="ecgCanvas" style="width: 100%; height: 100%;"></canvas>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px;">
+                        <div style="background: rgba(15, 23, 42, 0.8); border: 1px solid #1e293b; border-radius: var(--radius-md); padding: 14px; text-align: center;">
+                            <div style="font-size: 11px; color: #64748b; font-weight: 700;">HEART RATE</div>
+                            <div style="font-family: 'Outfit', sans-serif; font-size: 32px; font-weight: 800; color: #10b981;">98</div>
+                            <div style="font-size: 11px; color: #10b981;">BPM (Normal)</div>
+                        </div>
+
+                        <div style="background: rgba(15, 23, 42, 0.8); border: 1px solid #1e293b; border-radius: var(--radius-md); padding: 14px; text-align: center;">
+                            <div style="font-size: 11px; color: #64748b; font-weight: 700;">BLOOD PRESSURE</div>
+                            <div style="font-family: 'Outfit', sans-serif; font-size: 26px; font-weight: 800; color: #38bdf8; margin-top: 4px;">138/92</div>
+                            <div style="font-size: 11px; color: #38bdf8;">mmHg (Systolic)</div>
+                        </div>
+
+                        <div style="background: rgba(15, 23, 42, 0.8); border: 1px solid #1e293b; border-radius: var(--radius-md); padding: 14px; text-align: center;">
+                            <div style="font-size: 11px; color: #64748b; font-weight: 700;">SpO2 OXYGEN</div>
+                            <div style="font-family: 'Outfit', sans-serif; font-size: 32px; font-weight: 800; color: #a855f7;">96%</div>
+                            <div style="font-size: 11px; color: #a855f7;">Optimal Saturation</div>
+                        </div>
+
+                        <div style="background: rgba(15, 23, 42, 0.8); border: 1px solid #1e293b; border-radius: var(--radius-md); padding: 14px; text-align: center;">
+                            <div style="font-size: 11px; color: #64748b; font-weight: 700;">TEMP</div>
+                            <div style="font-family: 'Outfit', sans-serif; font-size: 32px; font-weight: 800; color: #f59e0b;">98.6°</div>
+                            <div style="font-size: 11px; color: #f59e0b;">Fahrenheit</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title"><i class="fas fa-bed-pulse" style="color: var(--accent-teal);"></i> ICU Bed Roster</h3>
+                    <p class="card-subtitle">Active telemetry sensors</p>
+                    <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 16px;">
+                        <div style="padding: 12px; border-radius: var(--radius-md); background: rgba(2,132,199,0.08); border-left: 4px solid var(--primary);">
+                            <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 14px;">
+                                <span>BED 01: Suresh Kumar</span>
+                                <span class="status-pill critical" style="font-size: 10px;">Monitoring</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer style="padding: 20px 32px; border-top: 1px solid var(--border-color); color: var(--text-muted); font-size: 13px; display: flex; justify-content: space-between; align-items: center; background: var(--bg-card);">
+            <div>&copy; 2026 <strong>Aura Healthcare Systems</strong>. All Rights Reserved.</div>
+        </footer>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
